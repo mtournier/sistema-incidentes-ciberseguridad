@@ -1,0 +1,33 @@
+﻿@using Dominio
+@{
+    ViewBag.Title = "Listado de Incidentes";
+}
+@model List<Incidente>
+
+<h2 class="mb-4">Listado de Incidentes</h2>
+
+<div class="card">
+    <table class="table mb-0">
+        <thead>
+            <tr>
+                <th scope="col">Id</th>
+                <th scope="col">Fecha</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Código de Activo</th>
+                <th scope="col">Severidad</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (Incidente incidente in Model)
+            {
+                <tr>
+                    <th scope="row">@incidente.Id</th>
+                    <td>@incidente.FecReporte.ToString("dd/MM/yyyy")</td>
+                    <td>@incidente.Estado</td>
+                    <td>@incidente.ActivoAfectado.Id</td>
+                    <td>@incidente.Severidad</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

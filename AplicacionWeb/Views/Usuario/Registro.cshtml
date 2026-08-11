@@ -1,0 +1,44 @@
+﻿@{
+    ViewBag.Title = "Registro";
+}
+
+<div class="d-flex justify-content-center">
+    <div class="card mt-5" style="width: 320px;">
+        <div class="card-body">
+            <h4 class="card-title text-center mb-4">Crear cuenta</h4>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger py-2">@ViewBag.Error</div>
+            }
+
+            <form method="post" asp-controller="Usuario" asp-action="Registro">
+                <div class="mb-3">
+                    <label for="txtCedula" class="form-label">Cédula:</label>
+                    <input type="text" class="form-control" name="ci">
+                </div>
+                <div class="mb-3">
+                    <label for="txtNombre" class="form-label">Nombre:</label>
+                    <input type="text" class="form-control" name="nombre">
+                </div>
+                <div class="mb-3">
+                    <label for="txtEmail" class="form-label">Email:</label>
+                    <input type="email" class="form-control" name="email">
+                </div>
+                <div class="mb-3">
+                    <label for="txtPassword" class="form-label">Password:</label>
+                    <input type="password" class="form-control" name="password">
+                </div>
+                <div class="mb-3">
+                    <label for="txtTel" class="form-label">Teléfono:</label>
+                    <input type="text" class="form-control" name="telefono">
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Crear cuenta</button>
+            </form>
+
+            <div class="form-text text-center mt-3">
+                Si ya tenés una cuenta <a asp-action="Login">ingresá aquí</a>.
+            </div>
+        </div>
+    </div>
+</div>

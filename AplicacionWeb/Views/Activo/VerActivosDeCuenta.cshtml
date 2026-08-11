@@ -1,0 +1,42 @@
+﻿@using Dominio
+@{
+    ViewBag.Title = "Activos de la cuenta";
+}
+@model List<Activo>
+
+<h2 class="mb-4">Activos de la cuenta @ViewBag.IdCuenta</h2>
+
+<div class="card">
+    <table class="table mb-0">
+        <thead>
+            <tr>
+                <th scope="col">Código</th>
+                <th scope="col">Nombre</th>
+                <th scope="col">Tipo</th>
+                <th scope="col">Criticidad</th>
+                <th scope="col">Backup</th>
+                <th scope="col"></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (Activo activo in Model)
+            {
+                <tr>
+                    <th scope="row">@activo.Id</th>
+                    <td>@activo.Nombre</td>
+                    <td>@activo.TipoActivo</td>
+                    <td>@activo.Criticidad</td>
+                    <td>@activo.TieneBackup</td>
+                    <td>
+                        <form asp-controller="Activo" asp-action="Desasociar" method="post">
+                            <input type="hidden" name="cedula" value="@ViewBag.Cedula" />
+                            <input type="hidden" name="idCuenta" value="@ViewBag.IdCuenta" />
+                            <input type="hidden" name="idActivo" value="@activo.Id" />
+                            <button type="submit" class="btn btn-sm btn-danger">Desasociar</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
